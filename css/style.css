@@ -56,9 +56,9 @@ h1{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.035em;font-w
 .bar{display:flex;align-items:center;gap:8px;padding:0 16px;height:42px;border-bottom:1px solid var(--border);color:var(--t3);font-size:12.5px}
 .bar i{width:10px;height:10px;border-radius:50%;background:var(--strong)}
 .bar span{margin-left:8px}
-.app{display:grid;grid-template-columns:176px 1fr;min-height:340px;background:var(--canvas)}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:340px;background:var(--canvas)}
 .side{padding:18px 12px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--t2)}
-.side div{padding:9px 12px;border-radius:10px}
+.side div{padding:9px 12px;border-radius:10px;white-space:nowrap}
 .side .on{background:var(--soft);color:var(--atext);font-weight:600}
 .main{padding:24px;display:grid;gap:16px;align-content:start}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -82,7 +82,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.12;font-we
 .f:nth-child(even){padding:34px 0 34px 40px;border-left:1px solid var(--border)}
 .f h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin-bottom:10px}
 .f p{color:var(--t2);font-size:15px;max-width:44ch}
-.f ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.f ul{list-style:none;padding:0;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .f li{font-size:12.5px;color:var(--atext);background:var(--soft);padding:4px 11px;border-radius:99px}
 
 .safe{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -101,6 +101,9 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.12;font-we
 .dl{margin-top:112px;padding:72px 24px;border:1px solid var(--border);border-radius:28px;text-align:center;background:radial-gradient(60% 90% at 50% 0,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),var(--surface)}
 .dl h2{margin:0 auto}.dl .sub{margin:16px auto 0}.dl .cta{animation:none}
 .steps{margin:28px auto 0;color:var(--t3);font-size:13.5px;max-width:56ch}
+#sums-wrap:not([hidden]){display:block;margin-top:8px}
+#sums{color:var(--atext);text-decoration:underline;text-underline-offset:3px}
+#sums:hover{color:var(--t1)}
 
 footer{margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--border);color:var(--t3);font-size:13.5px}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}

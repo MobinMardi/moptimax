@@ -19,6 +19,8 @@
     var ver=(rel.tag_name||"").replace(/^v/i,"");
     var url=a?a.browser_download_url:(rel.html_url||LATEST);
     $("[data-dl]").forEach(function(el){el.href=url;if(a)el.setAttribute("download","")});
+    var sums=pick(/sha-?256|checksums?/i),sw=document.getElementById("sums-wrap");
+    if(sums&&sw){document.getElementById("sums").href=sums.browser_download_url;sw.hidden=false}
     $("[data-label]").forEach(function(el){el.textContent="Download v"+ver+" for Windows"});
     var parts=["Version "+ver];
     if(a)parts.push(mb(a.size));
