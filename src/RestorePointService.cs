@@ -1,7 +1,7 @@
 using System;
 using Microsoft.Win32;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     internal sealed class RestorePointResult
     {
@@ -24,7 +24,7 @@ namespace Exoptimizer
         private const string SystemRestoreKey = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore";
         private const string FrequencyValue = "SystemRestorePointCreationFrequency";
 
-        public static string NewDescription(string version) => $"Exoptimizer v{version} Backup {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
+        public static string NewDescription(string version) => $"mOptimax v{version} Backup {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
 
         /// <param name="askToEnableProtection">Called (at most once) if the first attempt fails, to ask whether System Protection may be turned on for the system drive.</param>
         public static RestorePointResult CreateVerified(string description, Func<bool> askToEnableProtection)

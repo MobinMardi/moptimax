@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// Everything that changes the system. Each operation runs one at a time (OperationGate),
@@ -379,7 +379,7 @@ namespace Exoptimizer
 
             var confirm = AppDialog.Show(
                 "Optimize your system for gaming?" + Environment.NewLine + Environment.NewLine +
-                "First, Exoptimizer will create a system restore point and confirm it exists (Windows' one-per-24-hours limit is lifted only for that request, then put back), and it records the original value of everything it changes so Undo can put it all back." + Environment.NewLine + Environment.NewLine +
+                "First, mOptimax will create a system restore point and confirm it exists (Windows' one-per-24-hours limit is lifted only for that request, then put back), and it records the original value of everything it changes so Undo can put it all back." + Environment.NewLine + Environment.NewLine +
                 "Then it will:" + Environment.NewLine +
                 "• Set non-essential services to Manual (never System Restore, networking or the firewall)" + Environment.NewLine +
                 "• Reset TCP auto-tuning and receive-side scaling to healthy defaults, only if they differ" + Environment.NewLine +
@@ -407,7 +407,7 @@ namespace Exoptimizer
                 "• Stop the display, disks and system from sleeping on AC power" + Environment.NewLine +
                 "• Apply extra memory, game and background-app tweaks" + Environment.NewLine + Environment.NewLine +
                 DescribeSecurityChoices(options) + Environment.NewLine + Environment.NewLine +
-                "Exoptimizer never disables System Restore, your network or your firewall, at any setting." + Environment.NewLine +
+                "mOptimax never disables System Restore, your network or your firewall, at any setting." + Environment.NewLine +
                 "A restore point is created and confirmed first (Windows' one-per-24-hours limit is lifted only for that request, then put back), and every change is recorded for Undo." + Environment.NewLine + Environment.NewLine +
                 "ONLY CONTINUE IF YOU UNDERSTAND THE RISKS.",
                 "Extreme Gaming Optimization", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
@@ -572,19 +572,19 @@ namespace Exoptimizer
             if (!journal.HasRecordedChanges)
             {
                 AppDialog.Show(
-                    "Exoptimizer has no recorded changes to undo." + Environment.NewLine + Environment.NewLine +
+                    "mOptimax has no recorded changes to undo." + Environment.NewLine + Environment.NewLine +
                     "Changes made by versions before 3.2.0 were not recorded in detail. If something still looks wrong, use a System Restore point, or 'Repair Critical Services' for services and Defender policies.",
                     "Nothing to Undo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             var confirm = AppDialog.Show(
-                "Undo will put back what Exoptimizer changed, exactly as it was before:" + Environment.NewLine + Environment.NewLine +
+                "Undo will put back what mOptimax changed, exactly as it was before:" + Environment.NewLine + Environment.NewLine +
                 $"• {journal.Services.Count} service setting(s)" + Environment.NewLine +
                 $"• {journal.Registry.Count} registry value(s)" + Environment.NewLine +
                 $"• {journal.Power.Settings.Count + (journal.Power.OriginalActiveScheme != null ? 1 : 0)} power setting(s)" + Environment.NewLine +
                 $"• {(journal.Network.AutoTuning != null ? 1 : 0) + (journal.Network.Rss != null ? 1 : 0)} network setting(s)" + Environment.NewLine +
-                $"• {journal.AddedDefenderExclusions.Count} Defender exclusion(s) that Exoptimizer added" + Environment.NewLine + Environment.NewLine +
+                $"• {journal.AddedDefenderExclusions.Count} Defender exclusion(s) that mOptimax added" + Environment.NewLine + Environment.NewLine +
                 "Continue?",
                 "Undo Optimizations", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -599,7 +599,7 @@ namespace Exoptimizer
                     new OperationStep("Restoring registry values...", _ => RegistryTweaks.RestoreAll()),
                     new OperationStep("Restoring power settings...", _ => PowerTweaks.RestoreAll()),
                     new OperationStep("Restoring network settings...", _ => NetworkTweaks.Restore()),
-                    new OperationStep("Removing Defender exclusions that Exoptimizer added...", _ => DefenderTweaks.RemoveAddedExclusions()),
+                    new OperationStep("Removing Defender exclusions that mOptimax added...", _ => DefenderTweaks.RemoveAddedExclusions()),
                 };
 
                 var report = await RunStepsAsync("Undoing Optimizations", steps);
@@ -616,7 +616,7 @@ namespace Exoptimizer
 
                 var sb = new StringBuilder();
                 sb.AppendLine(complete
-                    ? "Everything Exoptimizer changed has been put back. A restart is recommended."
+                    ? "Everything mOptimax changed has been put back. A restart is recommended."
                     : "Undo is incomplete: some changes could not be restored. They are still recorded, so you can try again.");
 
                 string details = report.BuildSummary();
@@ -758,7 +758,9 @@ namespace Exoptimizer
 
         // ---- VALORANT ------------------------------------------------------------------
 
-        private const string QosPolicyName = "Exoptimizer VALORANT Priority";
+        private const string QosPolicyName = "mOptimax VALORANT Priority";
+        // The policy name used before the rename; removed too so an old policy doesn't linger or duplicate the new one.
+        private const string LegacyQosPolicyName = "Exoptimizer VALORANT Priority";
 
         private async void ValorantEnableButton_Click(object? sender, EventArgs e)
         {
@@ -794,8 +796,8 @@ namespace Exoptimizer
                 }
 
                 string script =
-                    $"$n = {CommandRunner.PsQuote(QosPolicyName)}; " +
-                    "if (Get-NetQosPolicy -Name $n -ErrorAction SilentlyContinue) { Remove-NetQosPolicy -Name $n -Confirm:$false }; " +
+                    $"$n = {CommandRunner.PsQuote(QosPolicyName)}; $old = {CommandRunner.PsQuote(LegacyQosPolicyName)}; " +
+                    "foreach ($p in @($n, $old)) { if (Get-NetQosPolicy -Name $p -ErrorAction SilentlyContinue) { Remove-NetQosPolicy -Name $p -Confirm:$false } }; " +
                     "New-NetQosPolicy -Name $n -AppPathNameMatchCondition 'VALORANT-Win64-Shipping.exe' -DSCPAction 46 | Out-Null";
 
                 var qos = await Task.Run(() => CommandRunner.RunPowerShell(script, 60_000));
@@ -843,8 +845,8 @@ namespace Exoptimizer
                 }
 
                 string script =
-                    $"$n = {CommandRunner.PsQuote(QosPolicyName)}; " +
-                    "if (Get-NetQosPolicy -Name $n -ErrorAction SilentlyContinue) { Remove-NetQosPolicy -Name $n -Confirm:$false }";
+                    $"$n = {CommandRunner.PsQuote(QosPolicyName)}; $old = {CommandRunner.PsQuote(LegacyQosPolicyName)}; " +
+                    "foreach ($p in @($n, $old)) { if (Get-NetQosPolicy -Name $p -ErrorAction SilentlyContinue) { Remove-NetQosPolicy -Name $p -Confirm:$false } }";
 
                 var qos = await Task.Run(() => CommandRunner.RunPowerShell(script, 60_000));
                 if (!qos.Success) problems.Add("Network QoS policy: " + qos.Describe());

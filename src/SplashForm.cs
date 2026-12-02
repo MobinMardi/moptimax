@@ -4,10 +4,10 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
-    /// Start-up splash: the app icon with the app name beneath it, shown on the
+    /// Start-up splash: the mOptimax logo (without its square background) with the tagline beneath it, shown on the
     /// current theme (pale blurple light / deep ink dark). It fades in, holds
     /// long enough to be read comfortably (about 2.6 seconds in total), then
     /// fades out and hands over to the main window.
@@ -19,7 +19,7 @@ namespace Exoptimizer
         private const int FadeOutMs = 380;
         private const int TotalMs = FadeInMs + HoldMs + FadeOutMs;
 
-        private const int LogoSize = 120;
+        private const int LogoWidth = 340;
 
         private readonly Stopwatch clock = new();
         private readonly System.Windows.Forms.Timer timer = new() { Interval = 15 };
@@ -36,10 +36,10 @@ namespace Exoptimizer
             AutoScaleMode = AutoScaleMode.None;
             ClientSize = new Size(560, 380);
             BackColor = Theme.Canvas;
-            Text = "Exoptimizer";
+            Text = "mOptimax";
             Opacity = 0;
 
-            logo = AppAssets.Logo(LogoSize);
+            logo = AppAssets.Wordmark(LogoWidth);
 
             timer.Tick += (s, e) => OnTick();
         }
@@ -101,10 +101,11 @@ namespace Exoptimizer
             double intro = EaseOut(Math.Min(1.0, elapsed / (double)(FadeInMs + 250)));
             float rise = (float)((1 - intro) * 12);
 
-            // Soft blurple glow behind the icon.
+            // Soft blurple glow behind the logo.
             float cx = Width / 2f;
-            float logoTop = 78f + rise;
-            float cy = logoTop + LogoSize / 2f;
+            float logoHeight = logo != null ? logo.Height : 64f;
+            float logoTop = 100f + rise;
+            float cy = logoTop + logoHeight / 2f;
             using (var glowPath = new GraphicsPath())
             {
                 glowPath.AddEllipse(cx - 220, cy - 170, 440, 340);
@@ -116,38 +117,22 @@ namespace Exoptimizer
                 g.FillPath(glow, glowPath);
             }
 
-            // Icon
-            var logoRect = new RectangleF(cx - LogoSize / 2f, logoTop, LogoSize, LogoSize);
-            if (logo != null)
-            {
-                g.DrawImage(logo, logoRect);
-            }
-            else
-            {
-                using var fallbackPath = Gfx.RoundedRect(logoRect, LogoSize * 0.1f);
-                using var fallbackBrush = new SolidBrush(Theme.Accent);
-                g.FillPath(fallbackBrush, fallbackPath);
-                TextRenderer.DrawText(g, "E", Theme.Font(48f, true), Rectangle.Round(logoRect), Color.White,
-                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
-            }
-
-            // Hairline around the icon so the dark mark stays visible on the dark theme.
-            using (var ring = Gfx.RoundedRect(RectangleF.Inflate(logoRect, 0.5f, 0.5f), LogoSize * 0.1f))
-            using (var ringPen = new Pen(Color.FromArgb(Theme.IsDark ? 120 : 60, Theme.BorderStrong), 1f))
-            {
-                g.DrawPath(ringPen, ring);
-            }
-
             const TextFormatFlags centered = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter |
                                              TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
 
-            // App name
-            int nameTop = (int)(logoTop + LogoSize + 26);
-            TextRenderer.DrawText(g, "Exoptimizer", Theme.Font(30f, true),
-                new Rectangle(0, nameTop, Width, 46), Theme.TextPrimary, centered);
+            // Logo - drawn straight on the window, no tile or outline around it.
+            if (logo != null)
+            {
+                g.DrawImage(logo, new RectangleF(cx - logo.Width / 2f, logoTop, logo.Width, logo.Height));
+            }
+            else
+            {
+                TextRenderer.DrawText(g, "mOptimax", Theme.Font(30f, true),
+                    new Rectangle(0, (int)logoTop, Width, 64), Theme.TextPrimary, centered);
+            }
 
             TextRenderer.DrawText(g, "Gaming Optimization Tool", Theme.Font(11f),
-                new Rectangle(0, nameTop + 46, Width, 24), Theme.TextSecondary, centered);
+                new Rectangle(0, (int)(logoTop + logoHeight + 26), Width, 24), Theme.TextSecondary, centered);
 
             // Slim progress line
             float barWidth = 168f;

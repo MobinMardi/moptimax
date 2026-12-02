@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v3.2.1 to build, package and draft a release.
+# Push a tag such as v26.12.02 to build, package and draft a release.
 on:
   push:
     tags: ['v*']
@@ -27,24 +27,24 @@ jobs:
         shell: pwsh
         run: |
           $tag = '${{ github.ref_name }}'.TrimStart('v')
-          [xml]$proj = Get-Content src/Exoptimizer.csproj
+          [xml]$proj = Get-Content src/mOptimax.csproj
           $version = ($proj.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ }) | Select-Object -First 1
           if ($version -ne $tag) { throw "Tag v$tag does not match the project version $version" }
-          $iss = Get-Content installer/exoptimizer_installer.iss -Raw
-          if ($iss -notmatch [regex]::Escape("#define MyAppVersion `"$tag`"")) { throw "installer/exoptimizer_installer.iss does not define MyAppVersion $tag" }
+          $iss = Get-Content installer/moptimax_installer.iss -Raw
+          if ($iss -notmatch [regex]::Escape("#define MyAppVersion `"$tag`"")) { throw "installer/moptimax_installer.iss does not define MyAppVersion $tag" }
           Write-Host "Version $tag is consistent."
 
       - name: Test
-        run: dotnet test tests/Exoptimizer.Tests/Exoptimizer.Tests.csproj -c Release
+        run: dotnet test tests/mOptimax.Tests/mOptimax.Tests.csproj -c Release
 
       - name: Publish the app
-        run: dotnet publish src/Exoptimizer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+        run: dotnet publish src/mOptimax.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 
       - name: Check the packaged app version
         shell: pwsh
         run: |
           $tag = '${{ github.ref_name }}'.TrimStart('v')
-          $exe = 'src/bin/Release/net10.0-windows/win-x64/publish/Exoptimizer.exe'
+          $exe = 'src/bin/Release/net10.0-windows/win-x64/publish/mOptimax.exe'
           $actual = (Get-Item $exe).VersionInfo.ProductVersion
           if (-not $actual.StartsWith($tag)) { throw "Packaged app reports version $actual but the tag is v$tag" }
           Write-Host "Packaged app reports $actual."
@@ -63,7 +63,7 @@ jobs:
         if: env.HAS_CERT == 'true'
         shell: pwsh
         run: |
-          & $env:SIGNTOOL sign /f "$env:RUNNER_TEMP\cert.pfx" /p '${{ secrets.SIGNING_CERT_PASSWORD }}' /fd sha256 /tr http://timestamp.digicert.com /td sha256 src/bin/Release/net10.0-windows/win-x64/publish/Exoptimizer.exe
+          & $env:SIGNTOOL sign /f "$env:RUNNER_TEMP\cert.pfx" /p '${{ secrets.SIGNING_CERT_PASSWORD }}' /fd sha256 /tr http://timestamp.digicert.com /td sha256 src/bin/Release/net10.0-windows/win-x64/publish/mOptimax.exe
           if ($LASTEXITCODE -ne 0) { throw 'Signing the app failed.' }
 
       - name: Install Inno Setup
@@ -72,7 +72,7 @@ jobs:
       - name: Build the installer
         shell: pwsh
         run: |
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer/exoptimizer_installer.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer/moptimax_installer.iss
           if ($LASTEXITCODE -ne 0) { throw 'The installer failed to build.' }
 
       - name: Sign the installer
@@ -95,7 +95,7 @@ jobs:
         with:
           subject-path: |
             installer/output/*.exe
-            src/bin/Release/net10.0-windows/win-x64/publish/Exoptimizer.exe
+            src/bin/Release/net10.0-windows/win-x64/publish/mOptimax.exe
 
       - name: Draft the release
         uses: softprops/action-gh-release@v2

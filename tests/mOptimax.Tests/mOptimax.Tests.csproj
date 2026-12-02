@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>Exoptimizer.Tests</RootNamespace>
+    <RootNamespace>mOptimax.Tests</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

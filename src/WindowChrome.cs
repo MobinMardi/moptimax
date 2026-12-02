@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// Small Windows-only touches that make the app feel native in both themes:
@@ -99,11 +99,14 @@ namespace Exoptimizer
     /// <summary>Loads the app logo (embedded in the exe) at the sizes the UI needs.</summary>
     internal static class AppAssets
     {
-        private const string LogoResourceName = "Exoptimizer.icon.png";
+        private const string LogoResourceName = "mOptimax.icon.png";
+        private const string WordmarkOnDarkResource = "mOptimax.logo-on-dark.png";
+        private const string WordmarkOnLightResource = "mOptimax.logo-on-light.png";
 
         private static Bitmap? source;
         private static bool sourceLoaded;
         private static readonly Dictionary<int, Bitmap> Scaled = new();
+        private static readonly Dictionary<(bool Dark, int Width), Bitmap> ScaledWordmarks = new();
 
         private static Bitmap? LoadSource()
         {
@@ -157,6 +160,44 @@ namespace Exoptimizer
 
             Scaled[size] = scaled;
             return scaled;
+        }
+
+        /// <summary>
+        /// The logo without its square background, scaled to the given width (height follows the logo's
+        /// proportions). It is for places where the logo sits directly on the window, such as the splash
+        /// screen. The version whose lettering contrasts with the current theme is used. Null if it could not be loaded.
+        /// </summary>
+        public static Bitmap? Wordmark(int width)
+        {
+            bool dark = Theme.IsDark;
+            if (ScaledWordmarks.TryGetValue((dark, width), out var cached)) return cached;
+
+            try
+            {
+                using var stream = Assembly.GetExecutingAssembly()
+                    .GetManifestResourceStream(dark ? WordmarkOnDarkResource : WordmarkOnLightResource);
+                if (stream == null) return null;
+
+                using var raw = new Bitmap(stream);
+                int height = Math.Max(1, (int)Math.Round(width * (double)raw.Height / raw.Width));
+
+                var scaled = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                using (var g = Graphics.FromImage(scaled))
+                {
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    g.SmoothingMode = SmoothingMode.HighQuality;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                    g.CompositingQuality = CompositingQuality.HighQuality;
+                    g.DrawImage(raw, new Rectangle(0, 0, width, height));
+                }
+
+                ScaledWordmarks[(dark, width)] = scaled;
+                return scaled;
+            }
+            catch
+            {
+                return null;
+            }
         }
     }
 }

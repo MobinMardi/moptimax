@@ -11,11 +11,11 @@ using Microsoft.Win32;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     public partial class MainForm : Form
     {
-        public const string AppVersion = "3.2.1";
+        public const string AppVersion = "26.12.02";
 
         private bool isOptimized = false;
         private bool valorantPriorityActive = false;
@@ -66,7 +66,7 @@ namespace Exoptimizer
 
         public MainForm()
         {
-            settingsFilePath = Path.Combine(Application.StartupPath, "exoptimizer_settings.json");
+            settingsFilePath = Path.Combine(Application.StartupPath, "moptimax_settings.json");
             LoadSettings();
             ApplyTheme(); // Apply theme before initializing components
             InitializeComponent();
@@ -155,7 +155,7 @@ namespace Exoptimizer
                 var openResult = AppDialog.Show(
                     $"A new version is available: v{result.LatestVersion}" + Environment.NewLine +
                     $"You're currently running v{AppVersion}." + Environment.NewLine + Environment.NewLine +
-                    "Open the Exoptimizer website to download it?",
+                    "Open the mOptimax website to download it?",
                     "Update Available", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                 if (openResult == DialogResult.Yes && !string.IsNullOrWhiteSpace(result.DownloadUrl))
@@ -308,7 +308,7 @@ namespace Exoptimizer
         {
             notifyIcon = new NotifyIcon
             {
-                Text = "Exoptimizer",
+                Text = "mOptimax",
                 Visible = systemTrayEnabled
             };
 
@@ -353,7 +353,7 @@ namespace Exoptimizer
             {
                 if (OperationGate.IsBusy)
                 {
-                    AppDialog.Show($"Exoptimizer is busy ({OperationGate.Current}). Please wait for it to finish before exiting, so your system isn't left half-changed.",
+                    AppDialog.Show($"mOptimax is busy ({OperationGate.Current}). Please wait for it to finish before exiting, so your system isn't left half-changed.",
                         "Operation in progress", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
@@ -404,7 +404,7 @@ namespace Exoptimizer
             if (OperationGate.IsBusy && e.CloseReason != CloseReason.WindowsShutDown)
             {
                 e.Cancel = true;
-                AppDialog.Show($"Exoptimizer is busy ({OperationGate.Current}). Please wait for it to finish before closing, so your system isn't left half-changed.",
+                AppDialog.Show($"mOptimax is busy ({OperationGate.Current}). Please wait for it to finish before closing, so your system isn't left half-changed.",
                     "Operation in progress", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -417,7 +417,7 @@ namespace Exoptimizer
                 this.ShowInTaskbar = false;
                 if (notifyIcon != null)
                 {
-                    notifyIcon.ShowBalloonTip(2000, "Exoptimizer", "Application minimized to tray", ToolTipIcon.Info);
+                    notifyIcon.ShowBalloonTip(2000, "mOptimax", "Application minimized to tray", ToolTipIcon.Info);
                 }
             }
             else
@@ -483,7 +483,7 @@ namespace Exoptimizer
                 if (!principal.IsInRole(WindowsBuiltInRole.Administrator))
                 {
                     AppDialog.Show(
-                        "Exoptimizer requires administrator privileges." + Environment.NewLine + Environment.NewLine + "Please restart as administrator.",
+                        "mOptimax requires administrator privileges." + Environment.NewLine + Environment.NewLine + "Please restart as administrator.",
                         "Administrator Rights Required",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Media;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// Themed replacement for MessageBox. Same call shape and same DialogResult
@@ -19,7 +19,7 @@ namespace Exoptimizer
         private const int MaxTextHeight = 340;
 
         public static DialogResult Show(string text)
-            => Show(text, "Exoptimizer", MessageBoxButtons.OK, MessageBoxIcon.None);
+            => Show(text, "mOptimax", MessageBoxButtons.OK, MessageBoxIcon.None);
 
         public static DialogResult Show(string text, string caption)
             => Show(text, caption, MessageBoxButtons.OK, MessageBoxIcon.None);

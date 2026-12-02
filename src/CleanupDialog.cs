@@ -5,7 +5,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>Lets the user choose which cleanup categories to run, with the size of each shown up front.</summary>
     internal sealed class CleanupDialog : Form

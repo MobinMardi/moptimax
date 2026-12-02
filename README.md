@@ -1,21 +1,21 @@
 <div align="center">
   <a href="\assets\icon-new.ico" target="_blank">
-    <img width="180" src="\assets\icon-new.ico" alt="Exoptimizer">
+    <img width="180" src="\assets\icon-new.ico" alt="mOptimax">
   </a>
 </div>
 
-<h1 align="center">Exoptimizer</h1>
+<h1 align="center">mOptimax</h1>
 
 <div align="center">
 
-  [![Version](https://img.shields.io/badge/version-3.2.1-blue.svg)](https://github.com/MobinMardi/Exoptimizer/releases)
+  [![Version](https://img.shields.io/badge/version-26.12.02-blue.svg)](https://github.com/MobinMardi/mOptimax/releases)
   [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.txt)
   [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey.svg)]()
   [![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)]()
 
 </div>
 
-**Exoptimizer** is a comprehensive Windows gaming optimization tool designed to maximize system performance for gaming. With an intuitive modern interface, real-time monitoring, advanced optimization features, and Extreme Optimization mode for maximum FPS boost, it provides everything needed to enhance your gaming experience.
+**mOptimax** (formerly Exoptimizer; versions are now numbered YY.MM.DD) is a comprehensive Windows gaming optimization tool designed to maximize system performance for gaming. With an intuitive modern interface, real-time monitoring, advanced optimization features, and Extreme Optimization mode for maximum FPS boost, it provides everything needed to enhance your gaming experience.
 
 ## ✨ Features
 
@@ -24,7 +24,7 @@
 - **Network Settings Optimization**: Reduced latency and improved connection stability
 - **Registry Tweaks**: Enhanced gaming performance through system-level optimizations
 - **Power Management**: Performance or battery optimization modes
-- **Optional Windows Defender Exclusions**: Off by default - excludes your existing Riot Games folders from scans, shows the exact folders first, and Undo removes only what Exoptimizer added
+- **Optional Windows Defender Exclusions**: Off by default - excludes your existing Riot Games folders from scans, shows the exact folders first, and Undo removes only what mOptimax added
 - **Extreme Optimization**: Maximum FPS boost with aggressive system tweaks
 - **Quick Boost**: Switches to the High performance power plan and clears the DNS cache (Undo restores your plan)
 
@@ -51,7 +51,7 @@
 - **Verified Restore Points**: A restore point is created and then confirmed before optimizing; if it can't be created nothing changes unless you explicitly choose to continue
 - **One-click System Restore**: Quick recovery access for system issues
 - **Exact Rollback**: Every service, registry value, power and TCP setting is recorded before it is changed, and "Undo Optimizations" restores exactly that - not a hardcoded guess
-- **Repair Critical Services**: One-click fix for machines upgraded from an older Exoptimizer version
+- **Repair Critical Services**: One-click fix for machines upgraded from an older mOptimax version
 - **Safe Optimization Detection**: Prevents duplicate optimization applications
 - **Extreme Optimization Detection**: Smart detection of already applied extreme tweaks
 
@@ -76,11 +76,11 @@
 
 ## 🚀 Installation
 
-1. Download the latest installer from the [official website](https://mobinmardi.github.io/exoptimizer/) (release files and checksums are also published on [GitHub Releases](https://github.com/MobinMardi/Exoptimizer/releases))
+1. Download the latest installer from the [official website](https://mobinmardi.github.io/moptimax/) (release files and checksums are also published on [GitHub Releases](https://github.com/MobinMardi/mOptimax/releases))
 2. Right-click the installer and select **"Run as administrator"**
 3. Follow the installation wizard with recommended settings
 4. Choose installation options (desktop icon, startup, restore point)
-5. Launch Exoptimizer from Start Menu or Desktop shortcut
+5. Launch mOptimax from Start Menu or Desktop shortcut
 6. Configure your preferences in the Settings tab
 
 ## 📖 Usage Guide
@@ -100,9 +100,9 @@
 - **Longer Battery**: Power-saving optimizations for laptop gaming
 
 ### ⚠️ Important Safety Notes
-- Always run Exoptimizer as Administrator for complete functionality
-- Exoptimizer creates **and verifies** a system restore point before optimizing, and will not continue without your explicit approval if it cannot
-- Every change is recorded (original values) in `%ProgramData%\Exoptimizer\journal.json`, so "Undo Optimizations" restores exactly what was there
+- Always run mOptimax as Administrator for complete functionality
+- mOptimax creates **and verifies** a system restore point before optimizing, and will not continue without your explicit approval if it cannot
+- Every change is recorded (original values) in `%ProgramData%\mOptimax\journal.json`, so "Undo Optimizations" restores exactly what was there
 - Windows Defender changes (real-time protection, folder exclusions) are separate, opt-in toggles that are **off by default**
 - Restart your computer after applying system-level optimizations
 - Use "Undo Optimizations" if you experience any system issues
@@ -112,19 +112,19 @@
 ## 🔧 Building from Source
 
 ```powershell
-git clone https://github.com/MobinMardi/Exoptimizer.git
-cd Exoptimizer
+git clone https://github.com/MobinMardi/mOptimax.git
+cd mOptimax
 
 # Build and run the tests
-dotnet restore src/Exoptimizer.csproj
-dotnet build src/Exoptimizer.csproj -c Release
-dotnet test tests/Exoptimizer.Tests/Exoptimizer.Tests.csproj -c Release
+dotnet restore src/mOptimax.csproj
+dotnet build src/mOptimax.csproj -c Release
+dotnet test tests/mOptimax.Tests/mOptimax.Tests.csproj -c Release
 
 # Publish the self-contained single-file app (used by the installer)
-dotnet publish src/Exoptimizer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+dotnet publish src/mOptimax.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 
 # Build the installer (needs Inno Setup 6): output goes to installer/output/
-iscc installer/exoptimizer_installer.iss
+iscc installer/moptimax_installer.iss
 ```
 
 ### Development Requirements
@@ -140,10 +140,10 @@ Each release publishes the installer and the app together with a `SHA256SUMS.txt
 
 ```powershell
 # Compare the hash with SHA256SUMS.txt
-Get-FileHash .\Exoptimizer-v3.2.1.exe -Algorithm SHA256
+Get-FileHash .\mOptimax-v26.12.02.exe -Algorithm SHA256
 
 # Verify the build attestation (needs the GitHub CLI)
-gh attestation verify .\Exoptimizer-v3.2.1.exe -R MobinMardi/Exoptimizer
+gh attestation verify .\mOptimax-v26.12.02.exe -R MobinMardi/mOptimax
 ```
 
 ## 🔍 Troubleshooting
@@ -214,4 +214,4 @@ This project is licensed under the MIT License - see the [LICENSE.txt](LICENSE.t
 
 ⭐ **Star this repository if you find it helpful!**
 
-**Version**: 3.2.1 | **Developer**: mDev (Mobin Mardi) | **Copyright**: © 2026 - Licensed under MIT License
+**Version**: 26.12.02 | **Developer**: mDev (Mobin Mardi) | **Copyright**: © 2026 - Licensed under MIT License

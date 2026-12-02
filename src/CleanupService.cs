@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     internal sealed class CleanupTarget
     {

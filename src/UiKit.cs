@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>A plain panel with double buffering turned on (Panel.DoubleBuffered is protected).</summary>
     internal class BufferedPanel : Panel

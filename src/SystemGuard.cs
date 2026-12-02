@@ -6,10 +6,10 @@ using System.Linq;
 using System.Text.Json;
 using Microsoft.Win32;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
-    /// Central safety layer for every Windows service change Exoptimizer makes.
+    /// Central safety layer for every Windows service change mOptimax makes.
     ///
     /// Versions before 3.0.0 called "sc config &lt;service&gt; start= disabled" directly
     /// from several places in the app, including on services like VSS/swprv
@@ -30,7 +30,7 @@ namespace Exoptimizer
     internal static class SystemGuard
     {
         /// <summary>
-        /// Services Exoptimizer will never disable or stop, no matter which
+        /// Services mOptimax will never disable or stop, no matter which
         /// preset calls for it. Grouped by why they're protected.
         /// </summary>
         public static readonly HashSet<string> ProtectedServices = new(StringComparer.OrdinalIgnoreCase)
@@ -163,7 +163,7 @@ namespace Exoptimizer
                 };
 
                 if (mapped == null)
-                    return new ServiceConfigRead(ServiceReadStatus.Unsupported, string.Empty, $"start type {start} is not managed by Exoptimizer");
+                    return new ServiceConfigRead(ServiceReadStatus.Unsupported, string.Empty, $"start type {start} is not managed by mOptimax");
 
                 return new ServiceConfigRead(ServiceReadStatus.Ok, mapped, string.Empty);
             }
@@ -263,7 +263,7 @@ namespace Exoptimizer
             result.Ok(name);
         }
 
-        /// <summary>Restores every service Exoptimizer recorded, to its recorded start type and running state.</summary>
+        /// <summary>Restores every service mOptimax recorded, to its recorded start type and running state.</summary>
         public static StepResult RestoreRecordedServices(Action<string, int, int>? onProgress = null)
         {
             var result = new StepResult();

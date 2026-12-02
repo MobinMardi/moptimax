@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
-    /// The single source of truth for Exoptimizer's look. Every custom control
+    /// The single source of truth for mOptimax's look. Every custom control
     /// reads from here when it paints, so switching between the light and the
     /// dark theme is just a call to <see cref="Apply"/> followed by a repaint.
     ///

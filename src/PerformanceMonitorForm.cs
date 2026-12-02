@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Management;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     public partial class PerformanceMonitorForm : Form
     {
@@ -48,7 +48,7 @@ namespace Exoptimizer
             }
 
             // Form properties - Native Windows styling
-            this.Text = "Exoptimizer Performance Monitor";
+            this.Text = "mOptimax Performance Monitor";
             this.Size = new Size(600, 400);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = SystemColors.Control;
@@ -58,7 +58,7 @@ namespace Exoptimizer
             // Header
             var headerLabel = new Label
             {
-                Text = "Exoptimizer Performance Monitor - Real Time",
+                Text = "mOptimax Performance Monitor - Real Time",
                 Font = new Font(SystemFonts.CaptionFont.FontFamily, 14F, FontStyle.Bold),
                 ForeColor = SystemColors.HotTrack,
                 Location = new Point(20, 20),

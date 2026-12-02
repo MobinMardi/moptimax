@@ -19,10 +19,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore
-        run: dotnet restore src/Exoptimizer.csproj
+        run: dotnet restore src/mOptimax.csproj
 
       - name: Build
-        run: dotnet build src/Exoptimizer.csproj -c Release --no-restore
+        run: dotnet build src/mOptimax.csproj -c Release --no-restore
 
       - name: Test
-        run: dotnet test tests/Exoptimizer.Tests/Exoptimizer.Tests.csproj -c Release
+        run: dotnet test tests/mOptimax.Tests/mOptimax.Tests.csproj -c Release

@@ -7,12 +7,12 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// Shows docs/CHANGELOG.md inside the app, one entry per "## Version X.Y.Z"
     /// section (newest first, matching the file itself). The changelog is
-    /// embedded into the assembly at build time (see Exoptimizer.csproj), so
+    /// embedded into the assembly at build time (see mOptimax.csproj), so
     /// this always works regardless of whether CHANGELOG.md happens to be
     /// sitting next to the installed exe.
     /// </summary>
@@ -27,7 +27,7 @@ namespace Exoptimizer
         public ChangelogForm()
         {
             AutoScaleMode = AutoScaleMode.None;
-            Text = "Exoptimizer - Changelog";
+            Text = "mOptimax - Changelog";
             ClientSize = new Size(780, 560);
             MinimumSize = new Size(640, 440);
             StartPosition = FormStartPosition.CenterParent;
@@ -164,7 +164,7 @@ namespace Exoptimizer
             try
             {
                 var assembly = Assembly.GetExecutingAssembly();
-                using var stream = assembly.GetManifestResourceStream("Exoptimizer.CHANGELOG.md");
+                using var stream = assembly.GetManifestResourceStream("mOptimax.CHANGELOG.md");
                 if (stream == null) return string.Empty;
 
                 using var reader = new StreamReader(stream, Encoding.UTF8);

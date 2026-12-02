@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Text;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>The outcome of running an external command: whether it started, how it ended, and what it printed.</summary>
     internal readonly struct CommandResult

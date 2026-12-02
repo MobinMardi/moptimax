@@ -4,7 +4,7 @@ using System.Net.NetworkInformation;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     public partial class NetworkTestForm : Form
     {
@@ -45,7 +45,7 @@ namespace Exoptimizer
             }
 
             // Form properties - Native Windows styling
-            this.Text = "Exoptimizer Network Latency Test";
+            this.Text = "mOptimax Network Latency Test";
             this.Size = new Size(600, 500);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.BackColor = SystemColors.Control;
@@ -155,7 +155,7 @@ namespace Exoptimizer
                 new { Name = "Twitch", Address = "151.101.2.167" }
             };
 
-            resultsTextBox?.AppendText("Exoptimizer Network Latency Test Results\n");
+            resultsTextBox?.AppendText("mOptimax Network Latency Test Results\n");
             resultsTextBox?.AppendText("=====================================\n\n");
 
             if (progressBar != null)

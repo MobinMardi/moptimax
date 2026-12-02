@@ -1,4 +1,20 @@
-# Exoptimizer Changelog
+# mOptimax Changelog
+
+## Version 26.12.02
+### ✨ Exoptimizer is now mOptimax
+- **New name** - the app, installer, shortcuts, window titles, tray messages, dialogs, documentation and website are all now called **mOptimax**. It's the same app; the program file is now `mOptimax.exe`. Earlier versions in this history were released as Exoptimizer.
+- **Nothing is lost when you upgrade** - the recovery journal that powers "Undo Optimizations" is copied from `%ProgramData%\Exoptimizer` to `%ProgramData%\mOptimax` the first time the new version starts, and your settings file is carried over too.
+- **VALORANT network policy** - the QoS policy is now called "mOptimax VALORANT Priority". A policy created by an older version ("Exoptimizer VALORANT Priority") is removed whenever priority is enabled or disabled, so it can't linger.
+- **Installs cleanly over the old version** - the installer detects a running copy under either name and removes the old `Exoptimizer.exe` and its shortcuts when upgrading.
+- **New links** - the update check, the download button and the installer's "updates" link use the mOptimax repository and website (https://mobinmardi.github.io/moptimax/).
+
+### 🎨 New logo
+- **New mOptimax logo** - a clean wordmark: the "m" in blue (#5775fa, Jersey 25) next to "Optimax" in white (Readex Pro) on an onyx black square. The square version is used for the app itself: the program and window icon, taskbar, system tray, installer, shortcuts and the sidebar.
+- **Splash screen and website use the same logo without the square** - the lettering sits directly on the page and follows the light or dark theme (dark lettering on light, white on dark), so it is never boxed in. The website now uses a sharp vector version (also in the header and footer), a blue "m" favicon and a new link-preview image.
+
+### 🗓️ New version numbering
+- **Versions are now dates (YY.MM.DD)** - this release is **26.12.02**, i.e. 2 December 2026, instead of the old 3.x.y numbers. The update check understands both schemes, so installations of 3.2.x are offered this update normally.
+- The version history below keeps the original names and numbers.
 
 ## Version 3.2.1
 ### 🌐 Updates now point to the official website

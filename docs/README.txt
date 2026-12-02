@@ -1,8 +1,8 @@
-Exoptimizer v3.2.1 - Advanced Gaming Optimization Tool
+mOptimax v26.12.02 - Advanced Gaming Optimization Tool
 =====================================================
 
 🎮 OVERVIEW:
-Exoptimizer is a comprehensive Windows gaming optimization tool designed to maximize system performance for gaming. With an intuitive modern interface, real-time monitoring, advanced optimization features, and NEW EXTREME OPTIMIZATION mode for maximum FPS boost, it provides everything needed to enhance your gaming experience.
+mOptimax (formerly Exoptimizer; versions are now numbered YY.MM.DD) is a comprehensive Windows gaming optimization tool designed to maximize system performance for gaming. With an intuitive modern interface, real-time monitoring, advanced optimization features, and NEW EXTREME OPTIMIZATION mode for maximum FPS boost, it provides everything needed to enhance your gaming experience.
 
 📋 SYSTEM REQUIREMENTS:
 • Windows 10 version 2004 (build 19041) or later / Windows 11
@@ -45,14 +45,14 @@ Exoptimizer is a comprehensive Windows gaming optimization tool designed to maxi
 
 💾 System Safety:
 • System Restore, networking, and firewall services are never disabled by
-  any optimization mode, at any setting - see "What does Exoptimizer never
+  any optimization mode, at any setting - see "What does mOptimax never
   touch?" in the System Restore tab for the full protected list
 • Verified system restore point creation before changes
 • One-click system restore access for quick recovery
 • Comprehensive optimization rollback with "Undo Optimizations" that restores
   every changed service to its exact original state
 • "Repair Critical Services" one-click fix for machines upgraded from an
-  older Exoptimizer version
+  older mOptimax version
 • Safe optimization detection to prevent duplicate applications
 
 ⚙️ Advanced Settings:
@@ -63,7 +63,7 @@ Exoptimizer is a comprehensive Windows gaming optimization tool designed to maxi
 • Customizable appearance and behavior options
 
 ⚠️ IMPORTANT SAFETY NOTES:
-• Always run Exoptimizer as Administrator for complete functionality
+• Always run mOptimax as Administrator for complete functionality
 • Create a system restore point before applying optimizations
 • Restart your computer after applying system-level optimizations
 • Use "Undo Optimizations" if you experience any system issues
@@ -73,7 +73,7 @@ Exoptimizer is a comprehensive Windows gaming optimization tool designed to maxi
 1. Right-click the installer and select "Run as administrator"
 2. Follow the installation wizard with recommended settings
 3. Choose installation options (desktop icon, startup, restore point)
-4. Launch Exoptimizer from Start Menu or Desktop shortcut
+4. Launch mOptimax from Start Menu or Desktop shortcut
 5. Configure your preferences in the Settings tab
 
 🎮 RECOMMENDED WORKFLOW:
@@ -109,9 +109,9 @@ Exoptimizer is a comprehensive Windows gaming optimization tool designed to maxi
 • For technical issues: Check Windows Event Viewer for detailed error logs
 • Before contacting support: Try "Reset to Defaults" in Settings
 
-Version: 3.2.1
+Version: 26.12.02
 Developer: mDev (Mobin Mardi)
 Copyright © 2026 - Licensed under MIT License
 Built with .NET 10 for Windows 10/11
 
-Thank you for choosing Exoptimizer for your gaming optimization needs!
+Thank you for choosing mOptimax for your gaming optimization needs!

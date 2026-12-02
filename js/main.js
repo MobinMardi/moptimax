@@ -1,5 +1,5 @@
 (function(){
-  var REPO="MobinMardi/Exoptimizer",LATEST="https://github.com/"+REPO+"/releases/latest";
+  var REPO="MobinMardi/mOptimax",LATEST="https://github.com/"+REPO+"/releases/latest";
   var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   /* theme toggle */

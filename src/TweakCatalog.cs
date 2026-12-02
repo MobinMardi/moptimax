@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Win32;
 
-namespace Exoptimizer
+namespace mOptimax
 {
-    /// <summary>One registry value Exoptimizer sets as part of an optimization.</summary>
+    /// <summary>One registry value mOptimax sets as part of an optimization.</summary>
     internal sealed class RegTweak
     {
         public RegTweak(string hive, string subKey, string name, object value, RegistryValueKind kind)
@@ -26,7 +26,7 @@ namespace Exoptimizer
     }
 
     /// <summary>
-    /// The complete list of registry values Exoptimizer is allowed to write. It doubles
+    /// The complete list of registry values mOptimax is allowed to write. It doubles
     /// as the allow-list the recovery journal is validated against: a journal entry for
     /// anything not listed here is ignored, so a tampered journal cannot make Undo write
     /// arbitrary registry values.
@@ -51,7 +51,7 @@ namespace Exoptimizer
             new(Lm, @"SOFTWARE\Policies\Microsoft\Windows\DataCollection", "AllowTelemetry", 0, D),
         };
 
-        /// <summary>The only security-related value Exoptimizer can write, and only when the user opts in.</summary>
+        /// <summary>The only security-related value mOptimax can write, and only when the user opts in.</summary>
         public static readonly RegTweak[] DefenderRealtime =
         {
             new(Lm, DefenderRtp, "DisableRealtimeMonitoring", 1, D),
@@ -116,7 +116,7 @@ namespace Exoptimizer
 
         private static string Key(string hive, string subKey, string name) => hive + "|" + subKey + "|" + name;
 
-        /// <summary>True if Exoptimizer itself writes this value (including per-entry startup toggles).</summary>
+        /// <summary>True if mOptimax itself writes this value (including per-entry startup toggles).</summary>
         public static bool IsKnownTarget(string hive, string subKey, string name)
         {
             if (string.IsNullOrEmpty(hive) || string.IsNullOrEmpty(subKey) || string.IsNullOrEmpty(name)) return false;

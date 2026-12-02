@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Xunit;
 
-namespace Exoptimizer.Tests
+namespace mOptimax.Tests
 {
     public class ServiceRulesTests
     {
@@ -44,7 +44,7 @@ namespace Exoptimizer.Tests
     public class JournalSanitizeTests
     {
         [Fact]
-        public void RemovesEntriesThatExoptimizerCouldNotHaveWritten()
+        public void RemovesEntriesThatMOptimaxCouldNotHaveWritten()
         {
             var data = new JournalData();
             data.Services.Add(new ServiceEntry { Name = "Fax", StartType = "AUTO", WasRunning = true });

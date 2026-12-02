@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     internal enum StepStatus
     {
@@ -162,7 +162,7 @@ namespace Exoptimizer
 
     /// <summary>
     /// Allows only one system-changing operation at a time - within this window, and
-    /// across any second Exoptimizer instance. Always release it in a finally block.
+    /// across any second mOptimax instance. Always release it in a finally block.
     /// </summary>
     internal static class OperationGate
     {
@@ -192,10 +192,10 @@ namespace Exoptimizer
 
                 try
                 {
-                    crossProcess ??= new Mutex(false, @"Global\ExoptimizerOperationLock");
+                    crossProcess ??= new Mutex(false, @"Global\mOptimaxOperationLock");
                     if (!crossProcess.WaitOne(0))
                     {
-                        holder = "another Exoptimizer window";
+                        holder = "another mOptimax window";
                         return false;
                     }
                 }

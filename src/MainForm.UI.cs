@@ -10,7 +10,7 @@ using System.Security.Principal;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// The visual layer of the main window: sidebar navigation, page layouts and
@@ -134,7 +134,7 @@ namespace Exoptimizer
 
             // Fixed-size window, as before.
             AutoScaleMode = AutoScaleMode.None;
-            Text = "Exoptimizer";
+            Text = "mOptimax";
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -240,7 +240,7 @@ namespace Exoptimizer
             const TextFormatFlags flags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine |
                                           TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding;
 
-            TextRenderer.DrawText(g, "Exoptimizer", Theme.Font(14f, true), new Rectangle(76, 24, 150, 24), Theme.TextPrimary, flags);
+            TextRenderer.DrawText(g, "mOptimax", Theme.Font(14f, true), new Rectangle(76, 24, 150, 24), Theme.TextPrimary, flags);
             TextRenderer.DrawText(g, "v" + AppVersion, Theme.Font(9f), new Rectangle(76, 52, 150, 18), Theme.TextTertiary, flags);
 
             // Privilege indicator
@@ -402,7 +402,7 @@ namespace Exoptimizer
             safety.BorderColor = Color.Transparent;
             safety.Controls.Add(new StatusLabel
             {
-                Text = "System Restore, your network connection, and your firewall are never disabled by Exoptimizer - ever, at any setting.",
+                Text = "System Restore, your network connection, and your firewall are never disabled by mOptimax - ever, at any setting.",
                 Font = Theme.Font(9f),
                 ForeColor = Theme.Success,
                 Bounds = new Rectangle(22, 14, PageWidth - 44, 24)
@@ -452,7 +452,7 @@ namespace Exoptimizer
 
             advancedCard.Controls.Add(MakeLabel("Exclude Riot Games folders from Defender scans", 10.5f, true, Theme.TextPrimary,
                 new Rectangle(24, 12, 680, 22)));
-            advancedCard.Controls.Add(MakeLabel("Off by default. Skips scanning your Riot Games folders; Undo removes only what Exoptimizer added.", 9.5f, false, Theme.TextSecondary,
+            advancedCard.Controls.Add(MakeLabel("Off by default. Skips scanning your Riot Games folders; Undo removes only what mOptimax added.", 9.5f, false, Theme.TextSecondary,
                 new Rectangle(24, 34, 716, 36)));
             exclusionsToggle = new ToggleSwitch { Location = new Point(PageWidth - 24 - 48, 27), Checked = optAddExclusions };
             exclusionsToggle.CheckedChanged += (s, e) => optAddExclusions = exclusionsToggle != null && exclusionsToggle.Checked;
@@ -475,7 +475,7 @@ namespace Exoptimizer
                 {
                     var confirmRealtime = AppDialog.Show(
                         "Turn off Windows Defender real-time protection when optimizing?" + Environment.NewLine + Environment.NewLine +
-                        "Your PC will be less protected against malware while it is off. Exoptimizer records the original setting, checks that Windows really applied the change, and Undo turns it back on.",
+                        "Your PC will be less protected against malware while it is off. mOptimax records the original setting, checks that Windows really applied the change, and Undo turns it back on.",
                         "Turn off real-time protection?", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
                     if (confirmRealtime != DialogResult.Yes)
@@ -532,7 +532,7 @@ namespace Exoptimizer
             infoCard.Controls.Add(MakeLabel("VALORANT-Win64-Shipping.exe runs at High priority while this is enabled, and returns to Normal when you disable it.",
                 9.5f, false, Theme.TextSecondary, new Rectangle(24, 86, PageWidth - 48, 22)));
             infoCard.Controls.Add(MakeLabel("Network QoS", 10f, true, Theme.TextPrimary, new Rectangle(24, 124, 400, 24)));
-            infoCard.Controls.Add(MakeLabel("A policy named “Exoptimizer VALORANT Priority” marks VALORANT traffic as high priority (DSCP 46). Disabling removes it.",
+            infoCard.Controls.Add(MakeLabel("A policy named “mOptimax VALORANT Priority” marks VALORANT traffic as high priority (DSCP 46). Disabling removes it.",
                 9.5f, false, Theme.TextSecondary, new Rectangle(24, 152, PageWidth - 48, 22)));
 
             // Check current VALORANT priority status
@@ -661,18 +661,18 @@ namespace Exoptimizer
             restoreCard.Controls.AddRange(new Control[] { createRestoreBtn, systemRestoreBtn, undoBtn, rebootBtn });
 
             var repairCard = AddCard(page, x, 124 + 150 + 16, PageWidth, 164);
-            AddCardText(repairCard, "Upgraded from an older Exoptimizer version?",
+            AddCardText(repairCard, "Upgraded from an older mOptimax version?",
                 "If critical services or Defender policies were left changed by an older version or another tool, this previews exactly what would change, saves your current values, then moves them back toward how Windows ships them.", 40);
 
             var repairBtn = MakeButton("Repair Critical Services", new Rectangle(24, 104, 210, 40), ButtonKind.Filled, SuccessColor);
             repairBtn.Click += RepairCriticalServicesButton_Click;
 
-            var protectedInfoBtn = MakeButton("What does Exoptimizer never touch?", new Rectangle(246, 104, 340, 40), ButtonKind.Ghost);
+            var protectedInfoBtn = MakeButton("What does mOptimax never touch?", new Rectangle(246, 104, 340, 40), ButtonKind.Ghost);
             protectedInfoBtn.Click += (s, e) =>
             {
                 string list = string.Join(Environment.NewLine, SystemGuard.ProtectedServices.OrderBy(n => n));
                 AppDialog.Show(
-                    "Exoptimizer will never disable or stop these Windows services, at any setting:" +
+                    "mOptimax will never disable or stop these Windows services, at any setting:" +
                     Environment.NewLine + Environment.NewLine + list,
                     "Protected Services", MessageBoxButtons.OK, MessageBoxIcon.Information);
             };

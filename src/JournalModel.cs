@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>Rules for service names and start types. Everything read back from the recovery journal is checked against these before it is ever passed to a command.</summary>
     internal static class ServiceRules
@@ -80,7 +80,7 @@ namespace Exoptimizer
     internal sealed class ServiceEntry
     {
         public string Name { get; set; } = string.Empty;
-        /// <summary>auto, delayed-auto, demand or disabled - as it was before Exoptimizer changed it.</summary>
+        /// <summary>auto, delayed-auto, demand or disabled - as it was before mOptimax changed it.</summary>
         public string StartType { get; set; } = string.Empty;
         public bool WasRunning { get; set; }
     }
@@ -137,7 +137,7 @@ namespace Exoptimizer
     }
 
     /// <summary>
-    /// Everything Exoptimizer has changed and how to put it back: the original value of
+    /// Everything mOptimax has changed and how to put it back: the original value of
     /// every setting it touched, recorded before the change.
     /// </summary>
     internal sealed class JournalData
@@ -158,7 +158,7 @@ namespace Exoptimizer
         public bool HasRecordedChanges => RecordedChangeCount > 0;
 
         /// <summary>
-        /// Removes anything that doesn't look like something Exoptimizer itself would
+        /// Removes anything that doesn't look like something mOptimax itself would
         /// have written (bad names, protected services, unknown registry targets,
         /// malformed GUIDs...). Returns a description of each problem found.
         /// </summary>

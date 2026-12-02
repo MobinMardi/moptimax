@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using Xunit;
 
-namespace Exoptimizer.Tests
+namespace mOptimax.Tests
 {
     // These tests change process-wide state (the command interceptor and the journal folder), so they never run in parallel.
     [CollectionDefinition("StaticState", DisableParallelization = true)]

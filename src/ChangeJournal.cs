@@ -4,14 +4,14 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
-    /// The recovery journal: before Exoptimizer changes a service, registry value, power
+    /// The recovery journal: before mOptimax changes a service, registry value, power
     /// setting or network setting, the original is written here - durably - so Undo can
     /// put back exactly what was there. If a change cannot be recorded, it is not made.
     ///
-    /// The journal lives in %ProgramData%\Exoptimizer, which is locked to SYSTEM and
+    /// The journal lives in %ProgramData%\mOptimax, which is locked to SYSTEM and
     /// Administrators, is written atomically (temp file + replace, with a .bak copy),
     /// survives uninstall unless the user chooses otherwise, and is validated entry by
     /// entry when read back.
@@ -27,7 +27,7 @@ namespace Exoptimizer
         private static string? readFailure;
         private static bool aclApplied;
 
-        /// <summary>Test hook: use this folder instead of %ProgramData%\Exoptimizer.</summary>
+        /// <summary>Test hook: use this folder instead of %ProgramData%\mOptimax.</summary>
         internal static string? DirectoryOverride { get; set; }
 
         /// <summary>Test hook: location of the pre-3.2 service state file.</summary>
@@ -40,11 +40,15 @@ namespace Exoptimizer
         public static string? AclWarning { get; private set; }
 
         public static string DirectoryPath =>
-            DirectoryOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Exoptimizer");
+            DirectoryOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "mOptimax");
 
         public static string FilePath => Path.Combine(DirectoryPath, "journal.json");
 
         private static string BackupPath => FilePath + ".bak";
+
+        /// <summary>The folder used before the app was renamed from Exoptimizer to mOptimax.</summary>
+        private static string LegacyDirectoryPath =>
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Exoptimizer");
 
         private static string LegacyStatePath =>
             LegacyStatePathOverride ?? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "exoptimizer_service_state.json");
@@ -136,6 +140,8 @@ namespace Exoptimizer
             readFailed = false;
             readFailure = null;
 
+            MigrateLegacyDirectory();
+
             var loaded = TryReadFile(FilePath, out bool unreadable, out string? failure);
 
             if (loaded == null && !unreadable)
@@ -166,7 +172,7 @@ namespace Exoptimizer
                 readFailure = failure;
                 cached = new JournalData();
                 persistedJson = null;
-                LoadNotice = $"Exoptimizer could not read its recovery data ({failure}). It will not change your system until this is resolved.";
+                LoadNotice = $"mOptimax could not read its recovery data ({failure}). It will not change your system until this is resolved.";
                 return;
             }
 
@@ -210,6 +216,38 @@ namespace Exoptimizer
             catch (JsonException)
             {
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// Versions released under the old name (Exoptimizer) kept their recovery data in
+        /// %ProgramData%\Exoptimizer. Copies the journal (and its backup copy) across once, so
+        /// "Undo Optimizations" keeps working after upgrading. It never overwrites an existing
+        /// journal and leaves the old folder untouched.
+        /// </summary>
+        private static void MigrateLegacyDirectory()
+        {
+            if (DirectoryOverride != null) return; // tests use their own folder
+
+            try
+            {
+                string legacyJournal = Path.Combine(LegacyDirectoryPath, "journal.json");
+                if (File.Exists(FilePath) || !File.Exists(legacyJournal)) return;
+
+                Directory.CreateDirectory(DirectoryPath);
+                SecureDirectoryOnce();
+
+                File.Copy(legacyJournal, FilePath, overwrite: false);
+
+                string legacyBackup = legacyJournal + ".bak";
+                if (File.Exists(legacyBackup) && !File.Exists(BackupPath))
+                {
+                    File.Copy(legacyBackup, BackupPath, overwrite: false);
+                }
+            }
+            catch
+            {
+                // Nothing is lost if this fails: the old file stays where it is and the next load tries again.
             }
         }
 

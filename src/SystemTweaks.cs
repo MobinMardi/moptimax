@@ -5,7 +5,7 @@ using System.Linq;
 using System.Threading;
 using Microsoft.Win32;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>
     /// Registry changes with a guarantee: the original value (or its absence) is recorded
@@ -58,7 +58,7 @@ namespace Exoptimizer
 
                     if (!RegistryCodec.TryEncode(kind, raw, out data))
                     {
-                        result.Fail(label, $"the existing value has a type ({kind}) Exoptimizer doesn't handle; left unchanged");
+                        result.Fail(label, $"the existing value has a type ({kind}) mOptimax doesn't handle; left unchanged");
                         return;
                     }
                     kindName = kind.ToString();
@@ -142,7 +142,7 @@ namespace Exoptimizer
             }
         }
 
-        /// <summary>Restores every recorded registry value to what it was before Exoptimizer changed it.</summary>
+        /// <summary>Restores every recorded registry value to what it was before mOptimax changed it.</summary>
         public static StepResult RestoreAll()
         {
             var result = new StepResult();
@@ -515,7 +515,7 @@ namespace Exoptimizer
             var allowed = netshName == "rss" ? OutputParsers.RssValues : OutputParsers.AutoTuningValues;
             if (!allowed.Contains(current, StringComparer.OrdinalIgnoreCase))
             {
-                result.Skip(label, $"current value '{current}' isn't one Exoptimizer can restore; left unchanged");
+                result.Skip(label, $"current value '{current}' isn't one mOptimax can restore; left unchanged");
                 return;
             }
 
@@ -571,7 +571,7 @@ namespace Exoptimizer
 
     /// <summary>
     /// Windows Defender changes. Both are opt-in; each is verified; each is undone from
-    /// what was recorded. Exoptimizer never touches anything it didn't add itself.
+    /// what was recorded. mOptimax never touches anything it didn't add itself.
     /// </summary>
     internal static class DefenderTweaks
     {

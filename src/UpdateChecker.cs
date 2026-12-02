@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Exoptimizer
+namespace mOptimax
 {
     /// <summary>Result of an update check - always returned, never thrown, so callers never need a try/catch of their own.</summary>
     internal sealed class UpdateCheckResult
@@ -27,9 +27,9 @@ namespace Exoptimizer
     /// </summary>
     internal static class UpdateChecker
     {
-        private const string ReleasesApiUrl = "https://api.github.com/repos/MobinMardi/Exoptimizer/releases/latest";
+        private const string ReleasesApiUrl = "https://api.github.com/repos/MobinMardi/mOptimax/releases/latest";
         // Where "download the update" leads. Only the version check reads GitHub.
-        internal const string DownloadPageUrl = "https://mobinmardi.github.io/exoptimizer/";
+        internal const string DownloadPageUrl = "https://mobinmardi.github.io/moptimax/";
 
         // A single shared, long-lived HttpClient is the documented best
         // practice (creating one per call can exhaust sockets under load).
@@ -39,7 +39,7 @@ namespace Exoptimizer
         {
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
             // The GitHub API rejects requests with no User-Agent header.
-            client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Exoptimizer", MainForm.AppVersion));
+            client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("mOptimax", MainForm.AppVersion));
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
             return client;
         }

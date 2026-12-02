@@ -5,13 +5,13 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
-    <AssemblyTitle>Exoptimizer</AssemblyTitle>
-    <AssemblyDescription>Windows Gaming Optimization Tool by Exoptimizer Team - Advanced System Performance Enhancement Suite with Extreme FPS Boost Mode</AssemblyDescription>
-    <Version>3.2.1</Version>
-    <AssemblyVersion>3.2.1.0</AssemblyVersion>
-    <FileVersion>3.2.1.0</FileVersion>
-    <InformationalVersion>3.2.1</InformationalVersion>
-    <Copyright>Copyright © Exoptimizer Team 2026</Copyright>
+    <AssemblyTitle>mOptimax</AssemblyTitle>
+    <AssemblyDescription>Windows Gaming Optimization Tool by mOptimax Team - Advanced System Performance Enhancement Suite with Extreme FPS Boost Mode</AssemblyDescription>
+    <Version>26.12.02</Version>
+    <AssemblyVersion>26.12.2.0</AssemblyVersion>
+    <FileVersion>26.12.2.0</FileVersion>
+    <InformationalVersion>26.12.02</InformationalVersion>
+    <Copyright>Copyright © mOptimax Team 2026</Copyright>
     <ApplicationIcon>..\assets\icon.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
@@ -30,8 +30,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="..\docs\CHANGELOG.md" LogicalName="Exoptimizer.CHANGELOG.md" />
-    <EmbeddedResource Include="..\assets\icon-new.png" LogicalName="Exoptimizer.icon.png" />
+    <EmbeddedResource Include="..\docs\CHANGELOG.md" LogicalName="mOptimax.CHANGELOG.md" />
+    <EmbeddedResource Include="..\assets\icon-new.png" LogicalName="mOptimax.icon.png" />
+    <EmbeddedResource Include="..\assets\logo-on-dark.png" LogicalName="mOptimax.logo-on-dark.png" />
+    <EmbeddedResource Include="..\assets\logo-on-light.png" LogicalName="mOptimax.logo-on-light.png" />
   </ItemGroup>
 
 </Project>
